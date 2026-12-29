@@ -384,7 +384,7 @@ export default function Home() {
               <div className="relative z-10">
                 <div className="text-center mb-8">
                   <div className="w-24 h-24 mx-auto mb-4 bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-full flex items-center justify-center border border-purple-400/30">
-                    <Image src="/team/vp.png" alt="Dr. Vijay Kumar Dalla" width={100} height={100} className="aspect-square object-fit rounded-full" />
+                    <Image src="/team/vp_2025.png" alt="Dr. Vijay Kumar Dalla" width={100} height={100} className="aspect-square object-fit rounded-full" />
                   </div>
                   <h3 className="text-2xl font-orbitron font-bold text-white mb-2">
                     Dr. Vijay Kumar Dalla

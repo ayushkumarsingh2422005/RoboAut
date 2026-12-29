@@ -5,8 +5,9 @@ import Navbar from '@/components/Navbar';
 import { TeamGridSkeleton, DepartmentSkeleton } from '@/components/TeamSkeleton';
 import Image from 'next/image';
 import { useEffect, useState, useCallback, useMemo } from 'react';
+import { teamMembersData } from '@/data/team';
 
-interface TeamMember {
+export interface TeamMember {
   id: number;
   Name: string;
   Designation: string;
@@ -74,9 +75,9 @@ const TeamSection = () => {
       return 'from-blue-500 to-cyan-500';
     } else if (designationLower.includes('technical') || designationLower.includes('developer')) {
       return 'from-green-500 to-emerald-500';
-    } else if (designationLower.includes('research')) {
+    } else if (designationLower.includes('research') || designationLower.includes('core')) {
       return 'from-purple-500 to-violet-500';
-    } else if (designationLower.includes('events') || designationLower.includes('coordinator')) {
+    } else if (designationLower.includes('events') || designationLower.includes('coordinator') || designationLower.includes('manager')) {
       return 'from-orange-500 to-amber-500';
     } else if (designationLower.includes('media') || designationLower.includes('content')) {
       return 'from-indigo-500 to-blue-500';
@@ -126,32 +127,47 @@ const TeamSection = () => {
     });
   }, [departments]);
 
+  // useEffect(() => {
+  //   const fetchTeamMembers = async () => {
+  //     try {
+  //       setIsLoading(true);
+  //       setError(null);
+  //       const response = await fetch(
+  //         `${process.env.NEXT_PUBLIC_STRAPI_API_URL}/api/pors?populate[ProfileImage][fields]=url&sort=Rank:asc`
+  //       );
+  //       if (!response.ok) {
+  //         throw new Error('Failed to fetch team members');
+  //       }
+  //       const data = await response.json();
+  //       const members = data.data || [];
+  //       console.log(members)
+  //       setTeamMembers(members);
+  //       updateDepartmentCounts(members);
+  //     } catch (err) {
+  //       console.error("Error fetching team members:", err);
+  //       setError(err instanceof Error ? err.message : 'An error occurred');
+  //     } finally {
+  //       setIsLoading(false);
+  //     }
+  //   };
+  //   fetchTeamMembers();
+  // }, [updateDepartmentCounts]);
+
+  // getting team members data from team.js in data folder and setloading false
   useEffect(() => {
-    const fetchTeamMembers = async () => {
+    const fetchMembers = async () => {
       try {
-        setIsLoading(true);
-        setError(null);
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_STRAPI_API_URL}/api/pors?populate[ProfileImage][fields]=url&sort=Rank:asc`
-        );
-        if (!response.ok) {
-          throw new Error('Failed to fetch team members');
-        }
-        const data = await response.json();
-        const members = data.data || [];
-        console.log(members)
-        setTeamMembers(members);
-        updateDepartmentCounts(members);
-      } catch (err) {
-        console.error("Error fetching team members:", err);
-        setError(err instanceof Error ? err.message : 'An error occurred');
+        const data = teamMembersData;
+        setTeamMembers(data);
+      } catch (error) {
+        console.error("Error fetching team members:", error);
       } finally {
         setIsLoading(false);
       }
     };
-    fetchTeamMembers();
-  }, [updateDepartmentCounts]);
 
+    fetchMembers();
+  }, []);
 
   const filteredMembers = teamMembers;
 
